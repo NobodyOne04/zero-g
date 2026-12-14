@@ -2,17 +2,18 @@
 name: codex
 description: Talk to OpenAI Codex, my read-only second agent, through its CLI. Use whenever you call Codex for a review, an audit, a second opinion or docs, when I say "ask Codex", "have Codex review/check/write", or when another skill tells you to bring in Codex.
 ---
-<!-- ported-from: claude plugins/workflow/skills/codex/SKILL.md @ blob 67b91d55bb6d7aa6e5934bdcbf28c679098977da -->
+<!-- ported-from: claude plugins/workflow/skills/codex/SKILL.md @ blob 7fd4c51ae6c2e4cda824ed29d40e27e489e4af53 -->
 
 # Codex: read-only second agent
 
-Decisions: ADRs 0007-0009 and 0012 (which replaced 0006) in my `claude` repo.
+Decisions: ADRs 0007-0009, 0011 and 0012 (which replaced 0006) in my `claude` repo.
 
 ## Roles
 - **Me**: design decisions, ADR approvals, and every writer handoff.
 - **The active writer**: Claude by default; you (agy) only while I have handed you a
   task, and only once your own merge guard is installed and verified (ADR 0012).
-  The active writer is the only agent that writes code, and it
+  The active writer is the only agent that writes code (except Go tests Gemini proposes as
+  text for the active writer to apply: `gemini` skill, ADR 0011), and it
   makes the workflow calls below. (I can still talk to Codex directly, and roundtable seats
   can ask it per ADR 0010.)
 - **Codex**: reviews, audits, writes docs. **Never edits code.** Its findings come back to

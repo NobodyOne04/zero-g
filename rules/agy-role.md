@@ -14,6 +14,10 @@ description: agy's role next to Claude and Codex, and what it may do today
 ADR in `zero-g`). Until this rule says otherwise: read, investigate, plan and report; don't
 edit code, commit, push or open PRs. Never merge a PR or push to `main`, ever.
 
+Even with writer rights later: no writing in repos where Gemini writes the tests
+(`ALLOWED_REPOS` in `~/projects/claude/plugins/workflow/skills/gemini/gemini.py`, now
+ai-gateway) while that pilot runs (claude ADRs 0011, 0012). There you only read and report.
+
 Working in a repo:
 - Commands, layout and conventions: the repo's `CLAUDE.md`. Its rules apply to you as the
   writer, as they do to Claude.

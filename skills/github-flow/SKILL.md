@@ -2,7 +2,7 @@
 name: github-flow
 description: Branches, pull requests, changelog, CLAUDE.md and review rules for my GitHub repos. Use whenever you start a change in a repo with a GitHub remote, before the first edit when you take over or resume work on a branch (Claude may have written on it), before creating a branch, committing, pushing, opening or updating a PR, answering PR review comments, cleaning up after I say a PR is merged, or cutting a release/version.
 ---
-<!-- ported-from: claude plugins/workflow/skills/github-flow/SKILL.md @ blob 530784998b76bd5455ffd9b586179d55c7ac8b06 -->
+<!-- ported-from: claude plugins/workflow/skills/github-flow/SKILL.md @ blob af93cfb16fe85085b5aa2dae25aa291a3d601d26 -->
 
 # GitHub flow
 
@@ -38,11 +38,14 @@ Taking over a branch, or back on one after a break: Claude may have written on i
 meanwhile (ADR 0012 in my `claude` repo). First, who has the task: you write only on a task
 I handed you and haven't taken back. Otherwise only look, change nothing, and ask me. Then,
 before editing:
-- `git fetch origin <branch>`, then compare `HEAD` with it
-  (`git rev-list --left-right --count HEAD...origin/<branch>`): only behind, fast-forward
-  (keeping local changes) before editing; diverged, resolve it first;
+- `git fetch origin refs/heads/<branch>`, then compare `HEAD` with what it fetched
+  (`git rev-list --left-right --count HEAD...FETCH_HEAD`; not `origin/<branch>`, which a
+  single-branch clone leaves stale): only behind, fast-forward (keeping local changes)
+  before editing; diverged, resolve it first;
   if the branch isn't on `origin`, check `gh pr list --head <branch> --state all`: a merged
-  or closed PR means stop and ask me; no PR at all means it was never pushed: carry on;
+  or closed PR means stop and ask me. No PR proves nothing (a writer can be cut off
+  between push and PR): if a tracking ref, the reflog, a handoff or the session log shows
+  it was ever pushed, stop and ask me; only with no sign of a push, carry on;
 - after a known or suspected takeover, also check the other writer's checkout (worktree
   path from the handoff, or `git worktree list`) for local commits and any uncommitted
   work (staged, unstaged, untracked). Found some: continue from it, or ask me before
@@ -61,6 +64,12 @@ don't push; the worktree path in the handoff lets the next writer find the work.
 
 A `bug/` or `hotfix/` branch: before fixing, get Codex's own root-cause analysis (`codex`
 skill) and note in the PR body where you and Codex agreed or differed.
+
+A PR that changes non-test `.go` code in a repo allowed in `gemini.py`: Gemini writes the
+tests through Claude's `gemini` skill. You don't work as writer in those repos at all: during
+the Gemini pilot I don't hand you tasks there (claude ADR 0012), since you run the same
+model that writes the tests. In a repo allowed in `gemini.py` (`ALLOWED_REPOS`, now
+ai-gateway), stop before any edit and ask me.
 
 A feature or major change: its ADR comes first and I approve it before any code
 (`adr-manager`). Then one branch and one PR per ADR, carrying the ADR and its implementation.
