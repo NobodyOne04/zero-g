@@ -1,0 +1,67 @@
+# 0001. zero-g is one agy plugin with ported copies of my Claude skills
+
+- Status: Accepted
+- Date: 2026-12-14
+
+This repo is a single agy plugin named `zero-g`: agy versions of the Claude skills agy needs as
+backup writer, plus one rule that gives it that role. It depends on `claude` repo
+[ADR 0012](https://github.com/NobodyOne04/claude/blob/main/docs/adr/0012-agy-is-the-backup-writer.adr)
+(agy is the backup writer; numbered 0012 because a parallel ADR took 0011), accepted 2026-12-14.
+
+## Technical details
+- **Packaging** (agy 1.5.30's plugin format, checked with `agy plugin validate`):
+  - `plugin.json` at the repo root: `name`, `displayName`, `version`, `description`.
+  - `skills/<name>/SKILL.md`: same frontmatter as Claude's (`name`, `description`).
+  - `rules/agy-role.md`: an always-on rule (frontmatter `trigger`) holding ADR 0011's
+    takeover steps and says agy has no writer rights until its merge guard is installed
+    (ADR 0012's prerequisite). It tells agy which instructions apply when it writes: the repo's
+    `CLAUDE.md` for commands, layout and conventions; the repo's `AGENTS.md` only for
+    project facts, since its role lines are written for Codex ("never edit code") and agy
+    loads `AGENTS.md` natively.
+  - Install: `make install` copies only `plugin.json`, `skills/` and `rules/` into `build/`
+    and runs `agy plugin install ./build`. agy **copies** the folder it's given into
+    `~/.gemini/config/plugins/zero-g` (the repo root would bring `.git` and `docs/` along;
+    checked 2026-12-14), so every change needs a reinstall, which replaces the old copy.
+- **Ported** from `~/projects/claude/plugins/`: `commit-style`, `github-flow`,
+  `new-project`, `codex`, `adr-manager`, `architecture-review`, `security-audit`,
+  `dotfiles`. Not ported: `plugin-audit` (audits Claude's own plugins), `roundtable-setup`
+  (agy has no seat at roundtable), ponytail (third-party, stays Claude-only).
+- **How**: copy each `SKILL.md`, edit only what is Claude-specific (about 18 mentions):
+  "Claude" becomes "you" or "the active writer"; the Codex launcher is called at its path in
+  the `claude` repo instead of "next to this file". A provenance comment goes on the first
+  line **after** the closing `---` of the frontmatter, so the parser still sees `name` and
+  `description` first: `<!-- ported-from: claude <path> @ blob <sha> -->`, where `<sha>` is
+  the git blob hash of the source file, a hash of its content. Content hashes survive squash
+  merges; commit shas don't, so a port taken from a PR branch matches once that PR merges.
+- **Drift**: `make check` runs `agy plugin validate --strict`, then a script that runs
+  `git -C ~/projects/claude fetch` and `git rev-parse origin/main:<path>` per skill
+  (`CLAUDE_REF` overrides the ref). If the result differs from the recorded blob, the check
+  fails and names the skill to re-port. It compares against `origin/main`, not the local checkout, so a feature branch
+  checked out in `~/projects/claude` gives no false alarms.
+- **Names and duplicates** (checked on a test install, 2026-12-14): agy lists the plugin's
+  skills under their plain names with source `zero-g`, next to same-named Claude originals
+  and Codex's reviewer skills from `~/.agents/skills`. Both copies are offered, so the
+  `~/.agents/skills` cleanup from Codex's skill audit (approved the same day) has to land
+  before agy relies on these skills.
+- **Budget**: skills, workflows, subagents and MCP tools share agy's 20,000-token
+  customization budget; rules have their own. The 8 descriptions are about 750 tokens. That
+  is small, but whether anything gets truncated depends on everything else loaded, so the
+  check after install looks at `/context` too.
+- **Not here**: the main-branch merge guard (a `PreToolUse` hook). It has its own runtime
+  contract (event names, matchers, payload, fail-open behaviour), so it gets its own ADR
+  and PR next.
+- **Consequences**: two copies of each skill to keep in step; the drift check makes that
+  visible. Repo layout and commands go into `CLAUDE.md`.
+
+## Technologies and alternatives
+- Involved: agy 1.5.30 plugin loader (`plugin.json`, `skills/`, `rules/`), Python 3 (drift
+  script), make, git.
+- Alternatives:
+  - Symlink Claude's skills into `~/.gemini/config/skills`: no copies, but agy would read
+    "Claude is the only writer" and contradict ADR 0011.
+  - `agy plugin import claude`: converts Claude plugins including supported hooks, but the
+    skill text stays Claude-voiced and the result isn't kept in a reviewed repo.
+  - A `skills.json` entry pointing at `~/projects/zero-g/skills` (Codex's suggestion): live
+    with no reinstall, but agy then loads whatever branch is checked out, and rules and the
+    later hook need packaging anyway.
+  - A generator that rewrites Claude's skills: 18 edits about meaning don't justify a tool.

@@ -1,0 +1,6 @@
+{
+  "name": "zero-g",
+  "displayName": "zero-g",
+  "version": "0.1.0",
+  "description": "The owner's workflow for agy: commit style, branch/PR flow, ADRs, Codex reviews, dotfiles map, and agy's role as backup writer"
+}
