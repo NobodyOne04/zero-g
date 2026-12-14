@@ -1,13 +1,23 @@
 # zero-g
 
-My Antigravity CLI (`agy`) setup: skills and rules, so agy can pick up work Claude Code or Codex started.
+My Antigravity CLI (`agy`) setup: one agy plugin with ported copies of my Claude skills and a
+rule giving agy its role as backup writer (ADR 0012 in `claude`, ADR 0001 here).
 
 ## Commands
-None yet.
+- `make check`: `agy plugin validate --strict .`, the drift script's self-test, then drift
+  against `~/projects/claude` `origin/main` (`CLAUDE_REF=<ref>` to compare with a branch)
+- `make install`: copy `plugin.json`, `skills/`, `rules/` into `build/` and
+  `agy plugin install ./build`. Rerun after every change: agy copies, it doesn't link.
 
 ## Layout
-- `README.md`: what this is
-- `CHANGELOG.md`: one line per PR (`github-flow`)
+- `plugin.json`: the agy plugin manifest
+- `skills/<name>/SKILL.md`: ported skills, each marked `ported-from: claude <path> @ blob <sha>`
+- `rules/agy-role.md`: always-on rule, agy's role and what it may do today
+- `scripts/drift.py`: compares each port's blob with the claude repo (stdlib, `--test`)
+- `docs/adr/`: decisions
 
 ## Conventions
-- agy, not Claude, is the reader of everything this repo installs: write skills for agy.
+- agy reads everything this repo installs: write skills for agy, not Claude.
+- Port, don't fork: change a skill in `claude` first, then re-port it here (copy, redo the
+  agy edits, put the new blob in the mark). `make check` fails until ports match.
+- Never point `make install` at the repo root: agy would copy `.git` and `docs/`.
