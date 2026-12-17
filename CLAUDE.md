@@ -5,7 +5,7 @@ rule giving agy its role as backup writer (ADR 0012 in `claude`, ADR 0001 here).
 
 ## Commands
 - `make check`: `agy plugin validate --strict .`, the drift script's self-test, then drift
-  against `~/projects/claude` `origin/main` (`CLAUDE_REF=<ref>` to compare with a branch)
+  against `~/.agents/claude` `origin/main` (`CLAUDE_REF=<ref>` to compare with a branch)
 - `make install`: copy `plugin.json`, `skills/`, `rules/` into `build/` and
   `agy plugin install ./build`. Rerun after every change: agy copies, it doesn't link.
 
