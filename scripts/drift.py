@@ -26,7 +26,9 @@ REQUIRED = {
     "dotfiles": "plugins/dotfiles/skills/dotfiles/SKILL.md",
 }
 MARK = re.compile(r"<!-- ported-from: claude (\S+) @ blob ([0-9a-f]{40}) -->")
-CLAUDE = os.path.expanduser(os.environ.get("CLAUDE_REPO", "~/projects/claude"))
+# the claude repo lives in ~/.agents/claude (archminimal-setup ADR-0015); older machines: ~/projects/claude
+_DEFAULT = next((p for p in ("~/.agents/claude", "~/projects/claude") if os.path.isdir(os.path.expanduser(p))), "~/.agents/claude")
+CLAUDE = os.path.expanduser(os.environ.get("CLAUDE_REPO", _DEFAULT))
 REF = os.environ.get("CLAUDE_REF") or "origin/main"  # empty would make git read the index
 
 

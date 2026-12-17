@@ -31,23 +31,23 @@ The only skip: Codex unavailable (not installed, not logged in, the call fails).
 looks small.
 
 ## Commands
-Every call goes through the launcher in my `claude` repo, `~/projects/claude/plugins/workflow/skills/codex/codex.py` (ADR 0008). It sets the sandbox,
+Every call goes through the launcher in my `claude` repo, `~/.agents/claude/plugins/workflow/skills/codex/codex.py` (ADR 0008). It sets the sandbox,
 approval policy, MCP and connector flags itself, checks `codex login status`, and works from
 any directory. Never call `codex` directly. No Codex call can write: docs come back as text
 (ADR 0009).
 
 | Need | Command |
 |---|---|
-| Ask something (new thread) | `python3 -I ~/projects/claude/plugins/workflow/skills/codex/codex.py ask --repo <repo root>` |
-| Continue that thread | `python3 -I ~/projects/claude/plugins/workflow/skills/codex/codex.py resume <thread_id> --repo <repo root>` |
-| Review the branch | from the repo root: `python3 -I ~/projects/claude/plugins/workflow/skills/codex/codex.py review` (`--base REF`, default `origin/main`) |
-| Propose docs | `python3 -I ~/projects/claude/plugins/workflow/skills/codex/codex.py docs --repo <repo root>` |
-| Apply them | `python3 -I ~/projects/claude/plugins/workflow/skills/codex/codex.py docs-apply --repo <repo root> --sha256 <hex> <manifest>` |
+| Ask something (new thread) | `python3 -I ~/.agents/claude/plugins/workflow/skills/codex/codex.py ask --repo <repo root>` |
+| Continue that thread | `python3 -I ~/.agents/claude/plugins/workflow/skills/codex/codex.py resume <thread_id> --repo <repo root>` |
+| Review the branch | from the repo root: `python3 -I ~/.agents/claude/plugins/workflow/skills/codex/codex.py review` (`--base REF`, default `origin/main`) |
+| Propose docs | `python3 -I ~/.agents/claude/plugins/workflow/skills/codex/codex.py docs --repo <repo root>` |
+| Apply them | `python3 -I ~/.agents/claude/plugins/workflow/skills/codex/codex.py docs-apply --repo <repo root> --sha256 <hex> <manifest>` |
 
 - The prompt goes on stdin, as a quoted heredoc with this exact delimiter, which never
   appears inside a prompt:
   ```
-  python3 -I ~/projects/claude/plugins/workflow/skills/codex/codex.py ask --repo . <<'CODEX_PROMPT_END'
+  python3 -I ~/.agents/claude/plugins/workflow/skills/codex/codex.py ask --repo . <<'CODEX_PROMPT_END'
   <prompt>
   CODEX_PROMPT_END
   ```
