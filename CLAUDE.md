@@ -1,7 +1,8 @@
 # zero-g
 
 My Antigravity CLI (`agy`) setup: one agy plugin with ported copies of my Claude skills and a
-rule giving agy its role as backup writer (ADR 0012 in `claude`, ADR 0001 here).
+rule giving agy its role: second coder (tasks from Claude's launcher), and backup writer once its
+merge guard exists (ADRs 0012 and 0014 in `claude`, 0001 and 0002 here).
 
 ## Commands
 - `make check`: `agy plugin validate --strict .`, the drift script's self-test, then drift
