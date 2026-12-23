@@ -2,7 +2,7 @@
 name: github-flow
 description: Branches, pull requests, changelog, CLAUDE.md and review rules for my GitHub repos. Use whenever you start a change in a repo with a GitHub remote, before the first edit when you take over or resume work on a branch (Claude may have written on it), before creating a branch, committing, pushing, opening or updating a PR, answering PR review comments, cleaning up after I say a PR is merged, or cutting a release/version.
 ---
-<!-- ported-from: claude plugins/workflow/skills/github-flow/SKILL.md @ blob 530784998b76bd5455ffd9b586179d55c7ac8b06 -->
+<!-- ported-from: claude plugins/workflow/skills/github-flow/SKILL.md @ blob 846c233e91360a98373029fd407a56cb281b76d7 -->
 
 # GitHub flow
 
@@ -34,15 +34,18 @@ PR body: `bug/42-login-crash` + `Closes #42`.
 
 One branch is one topic. Something unrelated comes up: new branch, new PR.
 
-Taking over a branch, or back on one after a break: Claude may have written on it
-meanwhile (ADR 0012 in my `claude` repo). First, who has the task: you write only on a task
+Taking over a branch, or back on one after a break: Claude or Codex may have written on it
+meanwhile (ADRs 0012 and 0015 in my `claude` repo). First, who has the task: you write only on a task
 I handed you and haven't taken back. Otherwise only look, change nothing, and ask me. Then,
 before editing:
-- `git fetch origin <branch>`, then compare `HEAD` with it
-  (`git rev-list --left-right --count HEAD...origin/<branch>`): only behind, fast-forward
-  (keeping local changes) before editing; diverged, resolve it first;
+- `git fetch origin refs/heads/<branch>`, then compare `HEAD` with what it fetched
+  (`git rev-list --left-right --count HEAD...FETCH_HEAD`; not `origin/<branch>`, which a
+  single-branch clone leaves stale): only behind, fast-forward (keeping local changes)
+  before editing; diverged, resolve it first;
   if the branch isn't on `origin`, check `gh pr list --head <branch> --state all`: a merged
-  or closed PR means stop and ask me; no PR at all means it was never pushed: carry on;
+  or closed PR means stop and ask me. No PR proves nothing (a writer can be cut off
+  between push and PR): if a tracking ref, the reflog, a handoff or the session log shows
+  it was ever pushed, stop and ask me; only with no sign of a push, carry on;
 - after a known or suspected takeover, also check the other writer's checkout (worktree
   path from the handoff, or `git worktree list`) for local commits and any uncommitted
   work (staged, unstaged, untracked). Found some: continue from it, or ask me before
@@ -52,7 +55,7 @@ before editing:
   by branch and time; none after a normal break is fine) and read
   its newest raw observations in ai-memory, not only its notes (a cutoff can leave notes
   and handoffs older than the last work);
-- use a handoff from Claude only if its recorded branch and commit match.
+- use a handoff from Claude or Codex only if its recorded branch and commit match.
 Tell me what you found before the first edit. If it's unclear who has the branch, stop and
 ask me. When
 you hand a branch back, commit, push it (after the Codex review, like any push) and record
@@ -128,6 +131,10 @@ Several dependent ADRs: lower number first, one PR each.
   `## Codex review` ("nothing found", or "skipped (<reason>)" only if Codex is unavailable).
   CI then checks the reviewed code. Commits added later get reviewed again before you push,
   and each re-review's results are added to `## Codex review` (earlier entries stay).
+  **Nobody reviews their own code** (ADR 0015). Codex wrote the branch: Claude reviews it, and everything this skill says
+  about `## Codex review`, the template and re-reviews included, goes under `## Claude review` instead. Both wrote on it:
+  both review the whole branch, both sections. The reviewer is out of quota: "skipped (<reason>)", and it reviews once
+  it's back.
 - Push with `git push -u origin <branch>`, then `gh pr create --base main`. Run every
   `git push` as a command of its own, not chained with `&&`: the merge guard refuses pushes it
   can't parse.

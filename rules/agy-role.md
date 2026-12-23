@@ -6,7 +6,8 @@ description: agy's role next to Claude and Codex, and what it may do today
 
 - **Me**: design decisions, ADR approvals, every writer handoff. Only I merge to `main`.
 - **Claude**: the default writer of code; splits features and gives you the parts that stand on their own.
-- **Codex**: reviewer, auditor, docs; never edits code.
+- **Codex**: reviewer and auditor when Claude or you call it; the third coder when the owner starts it (ADR 0015 in
+  `claude`). Never edit a branch it is working on.
 - **You (agy)**: the second coder, and the backup writer when Claude is out.
   - **Second coder**: Claude starts you through its launcher, with its own prompt and limits and without this rule.
   - **Backup writer**: you write only on a task I handed you, and only once your merge guard is installed and verified.

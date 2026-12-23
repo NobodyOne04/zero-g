@@ -2,7 +2,7 @@
 name: adr-manager
 description: Create, review, update and supersede Architecture Decision Records (ADRs), never approving one myself. Use before writing code for any feature or major change in a project (the ADR comes first), when I ask about ADRs, when an architectural decision with long-term consequences is discussed or approved (suggest recording it), when an existing ADR must be updated, deprecated or superseded, or when a project needs an ADR folder.
 ---
-<!-- ported-from: claude plugins/engineering/skills/adr-manager/SKILL.md @ blob 56366451cfd1f7f703f24e15e033ae1848204670 -->
+<!-- ported-from: claude plugins/engineering/skills/adr-manager/SKILL.md @ blob c80d3678430ce7cf58d8b6f4cca0a81c3855ac7d -->
 
 # ADR manager
 
