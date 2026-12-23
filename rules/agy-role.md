@@ -27,3 +27,7 @@ Working in a repo:
 - My skills in this plugin (`commit-style`, `github-flow`, `adr-manager`, ...) are yours to
   follow. Skills written for Codex's reviewer role (`code-review`, `git-flow`,
   `adr-critique`, `root-cause`, `docs-writer`, `codex-context`, `claude-bridge`) are not.
+
+Even with writer rights later: no writing in repos where Gemini writes the tests (`ALLOWED_REPOS` in the `claude` repo's
+`plugins/workflow/skills/gemini/gemini.py`, now ai-gateway) while that pilot runs (claude ADRs 0011, 0012): it's the same
+model. There you only read and report.
