@@ -1,21 +1,23 @@
 ---
 name: codex
-description: Talk to OpenAI Codex, my read-only second agent, through its CLI. Use whenever you call Codex for a review, an audit, a second opinion or docs, when I say "ask Codex", "have Codex review/check/write", or when another skill tells you to bring in Codex.
+description: Talk to OpenAI Codex, my reviewer and third coder, through its CLI. Use whenever you call Codex for a review, an audit, a second opinion or docs, when I say "ask Codex", "have Codex review/check/write", or when another skill tells you to bring in Codex.
 ---
-<!-- ported-from: claude plugins/workflow/skills/codex/SKILL.md @ blob 67b91d55bb6d7aa6e5934bdcbf28c679098977da -->
+<!-- ported-from: claude plugins/workflow/skills/codex/SKILL.md @ blob ea0f28ff4131c6033142913e5d35702a1a157764 -->
 
-# Codex: read-only second agent
+# Codex: reviewer and third coder
 
-Decisions: ADRs 0007-0009 and 0012 (which replaced 0006) in my `claude` repo.
+Decisions: ADRs 0007-0009, 0012 (which replaced 0006) and 0015 in my `claude` repo.
 
 ## Roles
 - **Me**: design decisions, ADR approvals, and every writer handoff.
-- **The active writer**: Claude by default; you (agy) only while I have handed you a
-  task, and only once your own merge guard is installed and verified (ADR 0012).
-  The active writer is the only agent that writes code, and it
+- **The active writer**: Claude by default; you (agy) in its place only while I have handed you a
+  task, and only once your own merge guard is installed and verified (ADR 0012); Codex when I start it (ADR 0015).
+  The active writer is the only agent that writes code (except tasks Claude gives you through its launcher, ADR 0014), and it
   makes the workflow calls below. (I can still talk to Codex directly, and roundtable seats
   can ask it per ADR 0010.)
-- **Codex**: reviews, audits, writes docs. **Never edits code.** Its findings come back to
+- **Codex, started by me** (ADR 0015): a full writer in any repo, also when Claude is out of quota. It commits and opens PRs
+  itself. Never edit a branch it is working on; read its handoff and PRs first.
+- **Codex, called by you**: reviews, audits, writes docs, read-only. Its findings come back to
   the active writer, who verifies each one and makes the fixes.
 
 ## When: every time, not when it seems useful (ADR 0007)
@@ -25,6 +27,9 @@ Decisions: ADRs 0007-0009 and 0012 (which replaced 0006) in my `claude` repo.
 | Every ADR draft, before I see it (`adr-manager`) | critiques the draft | your message to me: points taken, points rejected with why |
 | Every bug fix (`bug/`, `hotfix/`), before you fix | its own root-cause analysis | PR body: where you and Codex agreed or differed |
 | Every security audit, once I've asked for one (`security-audit`) | independent read-only audit | the Security Report, confirmed findings marked `found by: Codex` |
+
+Code Codex wrote itself is the exception: Claude reviews it; Claude out of quota, the PR says
+`Claude review: skipped (<reason>)` (ADR 0015).
 
 The only skip: Codex unavailable (not installed, not logged in, the call fails). Then write
 `Codex: skipped (<reason>)` where the result would have gone. Never skip because a change
@@ -51,6 +56,9 @@ any directory. Never call `codex` directly. No Codex call can write: docs come b
   <prompt>
   CODEX_PROMPT_END
   ```
+- `--model <slug>` and `--effort low|medium|high|xhigh|max` on `ask` and `resume`: only when I
+  name a model or effort; otherwise Codex uses its own config. Slugs are in
+  `~/.codex/models_cache.json` (e.g. "astra 6.3" is `gpt-6.3-astra`).
 - `--repo`: the repo the question is about, so Codex reads its files and `AGENTS.md`. Leave it
   out only for a question about no repo.
 - Output is a card: `◆ <title>`, aligned fields, a rule, then Codex's final message. Keep

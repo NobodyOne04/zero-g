@@ -1,6 +1,6 @@
 {
   "name": "zero-g",
   "displayName": "zero-g",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The owner's workflow for agy: commit style, branch/PR flow, ADRs, Codex reviews, dotfiles map, and agy's role as second coder (tasks from Claude's launcher), and backup writer once its merge guard exists"
 }
