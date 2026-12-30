@@ -11,8 +11,8 @@ Applies to every repo with a GitHub remote. Commit messages still follow `commit
 ## Never touch `main` yourself
 - Never commit to `main`, never push to `main`, never merge into it.
 - Never merge a PR: no `gh pr merge` (not even `--auto`), no `merge_pull_request` MCP call,
-  no merge button through a browser. **Only I merge.** No hook enforces this for you yet
-  (zero-g's merge guard is still to come), so the rule rests on you alone.
+  no merge button through a browser. **Only I merge.** A hook in this plugin blocks these;
+  if it fires, don't look for a way around it.
 - When the PR is ready, stop and give me the link.
 
 ## One branch per change

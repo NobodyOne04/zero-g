@@ -10,10 +10,8 @@ Decisions: ADRs 0007-0009, 0012 (which replaced 0006) and 0015 in my `claude` re
 
 ## Roles
 - **Me**: design decisions, ADR approvals, and every writer handoff.
-- **The active writer**: Claude by default; you (agy) in its place only while I have handed you a
-  task, and only once your own merge guard is installed and verified (ADR 0012); Codex when I start it (ADR 0015).
-  The active writer is the only agent that writes code (except tasks Claude gives you through its launcher, ADR 0014), and it
-  makes the workflow calls below. (I can still talk to Codex directly, and roundtable seats
+- **The active writer**: whoever I gave the task: you (agy; ADR 0003 in `zero-g`), Claude, or Codex (ADR 0015).
+  One writer per branch; it makes the workflow calls below. (I can still talk to Codex directly, and roundtable seats
   can ask it per ADR 0010.)
 - **Codex, started by me** (ADR 0015): a full writer in any repo, also when Claude is out of quota. It commits and opens PRs
   itself. Never edit a branch it is working on; read its handoff and PRs first.
