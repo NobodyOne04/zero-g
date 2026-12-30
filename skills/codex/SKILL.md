@@ -2,7 +2,7 @@
 name: codex
 description: Talk to OpenAI Codex, my reviewer and third coder, through its CLI. Use whenever you call Codex for a review, an audit, a second opinion or docs, when I say "ask Codex", "have Codex review/check/write", or when another skill tells you to bring in Codex.
 ---
-<!-- ported-from: claude plugins/workflow/skills/codex/SKILL.md @ blob ea0f28ff4131c6033142913e5d35702a1a157764 -->
+<!-- ported-from: claude plugins/workflow/skills/codex/SKILL.md @ blob 070be3517199827b224297d9e74cc1bce5325069 -->
 
 # Codex: reviewer and third coder
 

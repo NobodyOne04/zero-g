@@ -2,7 +2,7 @@
 name: github-flow
 description: Branches, pull requests, changelog, CLAUDE.md and review rules for my GitHub repos. Use whenever you start a change in a repo with a GitHub remote, before the first edit when you take over or resume work on a branch (Claude may have written on it), before creating a branch, committing, pushing, opening or updating a PR, answering PR review comments, cleaning up after I say a PR is merged, or cutting a release/version.
 ---
-<!-- ported-from: claude plugins/workflow/skills/github-flow/SKILL.md @ blob 846c233e91360a98373029fd407a56cb281b76d7 -->
+<!-- ported-from: claude plugins/workflow/skills/github-flow/SKILL.md @ blob 9baee9a1d3f56d8f843451ec5fbffb64797fc5c4 -->
 
 # GitHub flow
 
