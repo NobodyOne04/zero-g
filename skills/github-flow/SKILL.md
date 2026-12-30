@@ -36,7 +36,7 @@ One branch is one topic. Something unrelated comes up: new branch, new PR.
 
 Taking over a branch, or back on one after a break: Claude or Codex may have written on it
 meanwhile (ADRs 0012 and 0015 in my `claude` repo). First, who has the task: you write only on a task
-I handed you and haven't taken back. Otherwise only look, change nothing, and ask me. Then,
+I or Claude gave you and haven't taken back. Otherwise only look, change nothing, and ask me. Then,
 before editing:
 - `git fetch origin refs/heads/<branch>`, then compare `HEAD` with what it fetched
   (`git rev-list --left-right --count HEAD...FETCH_HEAD`; not `origin/<branch>`, which a

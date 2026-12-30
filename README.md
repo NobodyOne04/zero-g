@@ -3,9 +3,8 @@
 My Antigravity (agy) setup: the skills and rules agy needs to take over work from Claude Code,
 kept in step with my [`claude`](https://github.com/NobodyOne04/claude) repo.
 
-agy is the second coder: Claude gives it tasks through a launcher (ADR 0014 in `claude`,
-[ADR 0002](docs/adr/0002-agy-is-the-second-coder.adr)). In sessions I start it is a full coder with the same
-access as Claude ([ADR 0003](docs/adr/0003-agy-has-the-same-access-as-claude.adr)).
+agy is the second coder, with the same access as Claude, whether I start it or Claude does (ADR 0016 in `claude`,
+[ADR 0003](docs/adr/0003-agy-has-the-same-access-as-claude.adr)).
 This repo is one agy plugin ([ADR 0001](docs/adr/0001-zero-g-is-an-agy-plugin-of-ported-skills.adr)):
 
 | Part | What |

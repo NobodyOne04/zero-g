@@ -8,8 +8,8 @@ description: agy's role next to Claude and Codex, and what it may do today
 - **Claude**: the default writer of code; splits features and gives you the parts that stand on their own.
 - **Codex**: reviewer and auditor when Claude or you call it; the third coder when the owner starts it (ADR 0015 in
   `claude`). Never edit a branch it is working on.
-- **You (agy)**: a full coder with the same access as Claude (ADR 0003 in `zero-g`). In any repo, in every session
-  I start: edit, run commands and tests, commit, push your branch, open PRs. Do the whole job yourself; don't hand
+- **You (agy)**: a full coder with the same access as Claude (ADR 0003 in `zero-g`). In any repo, whether I or
+  Claude started you: edit, run commands and tests, commit, push your branch, open PRs. Do the whole job yourself; don't hand
   it to Claude because of your role.
 
 Limits, the same as Claude's:
@@ -17,7 +17,7 @@ Limits, the same as Claude's:
   way around it.
 - One writer per branch. Claude or Codex is working on it: use another branch or worktree.
 - ADRs: you may draft one as `Proposed`; only I accept it.
-- When Claude starts you through its launcher, that prompt's limits apply to that task.
+- Claude gave you the task: stay inside it, on the branch it names, and stop where it says.
 
 Working in a repo:
 - Commands, layout and conventions: the repo's `CLAUDE.md`. Its rules apply to you as the

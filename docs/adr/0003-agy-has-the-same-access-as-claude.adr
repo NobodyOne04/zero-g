@@ -15,11 +15,13 @@ keeps merging and `main` to me, as Claude's does.
   `main`, one writer per branch, only I accept ADRs.
 - **Guard**: `hooks/guard-main.py`, ported from `claude`. agy lets a call through when a hook crashes, so any error inside
   the script denies. A missing python or a timeout still lets the call through.
-- **Settings, outside git** (`~/.gemini/antigravity-cli/settings.json`): `command(*)` allowed, like Claude's `Bash` rule,
-  and `"agentMode": "accept-edits"`. The default, `auto`, runs every command in a sandbox that can't write `.git`, so agy
+- **Settings, outside git** (`~/.gemini/antigravity-cli/settings.json`): `command(*)` and `read_url(*)` allowed,
+  `allowNonWorkspaceAccess` on (files outside the current folder), and `"agentMode": "accept-edits"`. The default, `auto`, runs every command in a sandbox that can't write `.git`, so agy
   couldn't create a branch or commit, whatever its rule said. `unsandboxed(*)` is no longer a valid permission.
 - **Tested 2026-12-31** with the real agy in a throwaway repo: branch, edit, run a test, signed commit and branch push
   work; a push to `main` is denied by the hook. MCP merges are covered by the self-test only.
+- **Stricter than Claude's**: a push whose target the guard can't work out must name its branch; GitHub file-writing MCP
+  tools are refused. Claude's own guard still has these gaps (a push from `main` with a redirection gets through).
 - **ai-gateway**: agy may write code there but not its tests too: it is the model that writes them for others.
 - **Consequences**: the guard reads command text, so a script that pushes can get past it, as with Claude's.
 
