@@ -31,6 +31,7 @@ def current_branch(cwd):
 def check_push(args, cwd, moved):
     if any(a.startswith(("--al", "--mi", "--br")) for a in args):  # git takes shortened flags
         block("pushing every branch")
+    args = args[:next((i for i, a in enumerate(args) if a.startswith("#")), None)]  # a trailing comment
     positional, skip = [], False
     for i, a in enumerate(args):
         if skip:
@@ -112,7 +113,8 @@ def main():
             continue
         names = [os.path.basename(t) for t in seg]  # /usr/bin/git counts as git
         nested = SHELLS & set(names)
-        if any((nested or "$(" in t or "`" in t) and re.search(r"\bgit\b.*\bpush\b", t) for t in seg):
+        joined = " ".join(seg)
+        if (nested or "$(" in joined or "`" in joined) and re.search(r"\bgit\b.*\bpush\b", joined):
             block("a git push inside a nested shell; run it directly")
         if "gh" in names and "pr" in seg and "merge" in seg[seg.index("pr"):]:
             block("merging a pull request")
@@ -161,7 +163,7 @@ def self_test():
     with tempfile.TemporaryDirectory() as t:
         subprocess.run(["git", "init", "-q", "-b", "main", t], check=True)
         assert denied(sh("git push"), cwd=t)
-        for cmd in ("git push", "git push 2>&1", "git push origin > log", "git push -o x origin", "git push origin @"):
+        for cmd in ("git push", "git push # done", "echo main | xargs git push origin", "git push 2>&1", "git push origin > log", "git push -o x origin", "git push origin @"):
             assert denied(sh(cmd, Cwd=t)), cmd
         subprocess.run(["git", "-C", t, "symbolic-ref", "HEAD", "refs/heads/feature/x"], check=True)
         assert not denied(sh("git push", Cwd=t)) and not denied(sh("git push origin HEAD 2>&1", Cwd=t))
