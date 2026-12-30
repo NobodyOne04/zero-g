@@ -1,19 +1,19 @@
 # zero-g
 
 My Antigravity CLI (`agy`) setup: one agy plugin with ported copies of my Claude skills and a
-rule giving agy its role: second coder (tasks from Claude's launcher), and backup writer once its
-merge guard exists (ADRs 0012 and 0014 in `claude`, 0001 and 0002 here).
+rule giving agy its role: a full coder with the same access as Claude (ADR 0003), behind a merge guard.
 
 ## Commands
-- `make check`: `agy plugin validate --strict .`, the drift script's self-test, then drift
+- `make check`: `agy plugin validate --strict .`, the guard's and drift script's self-tests, then drift
   against `~/.agents/claude` `origin/main` (`CLAUDE_REF=<ref>` to compare with a branch)
-- `make install`: copy `plugin.json`, `skills/`, `rules/` into `build/` and
+- `make install`: copy `plugin.json`, `hooks.json`, `hooks/`, `skills/`, `rules/` into `build/` and
   `agy plugin install ./build`. Rerun after every change: agy copies, it doesn't link.
 
 ## Layout
 - `plugin.json`: the agy plugin manifest
 - `skills/<name>/SKILL.md`: ported skills, each marked `ported-from: claude <path> @ blob <sha>`
 - `rules/agy-role.md`: always-on rule, agy's role and what it may do today
+- `hooks.json`, `hooks/guard-main.py`: the merge guard, ported from `claude` by hand (drift doesn't check it)
 - `scripts/drift.py`: compares each port's blob with the claude repo (stdlib, `--test`)
 - `docs/adr/`: decisions
 

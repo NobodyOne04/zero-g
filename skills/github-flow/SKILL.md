@@ -2,7 +2,7 @@
 name: github-flow
 description: Branches, pull requests, changelog, CLAUDE.md and review rules for my GitHub repos. Use whenever you start a change in a repo with a GitHub remote, before the first edit when you take over or resume work on a branch (Claude may have written on it), before creating a branch, committing, pushing, opening or updating a PR, answering PR review comments, cleaning up after I say a PR is merged, or cutting a release/version.
 ---
-<!-- ported-from: claude plugins/workflow/skills/github-flow/SKILL.md @ blob 846c233e91360a98373029fd407a56cb281b76d7 -->
+<!-- ported-from: claude plugins/workflow/skills/github-flow/SKILL.md @ blob 9baee9a1d3f56d8f843451ec5fbffb64797fc5c4 -->
 
 # GitHub flow
 
@@ -11,8 +11,8 @@ Applies to every repo with a GitHub remote. Commit messages still follow `commit
 ## Never touch `main` yourself
 - Never commit to `main`, never push to `main`, never merge into it.
 - Never merge a PR: no `gh pr merge` (not even `--auto`), no `merge_pull_request` MCP call,
-  no merge button through a browser. **Only I merge.** No hook enforces this for you yet
-  (zero-g's merge guard is still to come), so the rule rests on you alone.
+  no merge button through a browser. **Only I merge.** A hook in this plugin blocks these;
+  if it fires, don't look for a way around it.
 - When the PR is ready, stop and give me the link.
 
 ## One branch per change
@@ -36,7 +36,7 @@ One branch is one topic. Something unrelated comes up: new branch, new PR.
 
 Taking over a branch, or back on one after a break: Claude or Codex may have written on it
 meanwhile (ADRs 0012 and 0015 in my `claude` repo). First, who has the task: you write only on a task
-I handed you and haven't taken back. Otherwise only look, change nothing, and ask me. Then,
+I or Claude gave you and haven't taken back. Otherwise only look, change nothing, and ask me. Then,
 before editing:
 - `git fetch origin refs/heads/<branch>`, then compare `HEAD` with what it fetched
   (`git rev-list --left-right --count HEAD...FETCH_HEAD`; not `origin/<branch>`, which a

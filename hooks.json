@@ -1,0 +1,12 @@
+{
+  "merge-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "python3 -I hooks/guard-main.py", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

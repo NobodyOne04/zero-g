@@ -1,0 +1,33 @@
+# 0003. agy has the same access as Claude
+
+- Status: Proposed
+- Date: 2026-12-31
+- Supersedes: in part, [0002](0002-agy-is-the-second-coder.adr) (read-only in sessions I start) and ADR 0012 in `claude`
+  (agy writes only on a handed-over task)
+
+agy writes code, runs commands, commits, pushes branches and opens PRs in every session I start, as Claude does. A hook
+keeps merging and `main` to me, as Claude's does.
+
+## Technical details
+- **Problem**: agy was called a coder but its role rule gave it no writer rights until a merge guard existed, and nobody
+  built it. It had to send Claude the text of a docs file instead of committing it.
+- **Rule**: `rules/agy-role.md` gives full writer rights in any repo. Same limits as Claude: no merging, no pushes to
+  `main`, one writer per branch, only I accept ADRs.
+- **Guard**: `hooks/guard-main.py`, ported from `claude`. agy lets a call through when a hook crashes, so any error inside
+  the script denies. A missing python or a timeout still lets the call through.
+- **Settings, outside git** (`~/.gemini/antigravity-cli/settings.json`): `command(*)` and `read_url(*)` allowed,
+  `allowNonWorkspaceAccess` on (files outside the current folder), and `"agentMode": "accept-edits"`. The default, `auto`, runs every command in a sandbox that can't write `.git`, so agy
+  couldn't create a branch or commit, whatever its rule said. `unsandboxed(*)` is no longer a valid permission.
+- **Tested 2026-12-31** with the real agy in a throwaway repo: branch, edit, run a test, signed commit and branch push
+  work; a push to `main` is denied by the hook. MCP merges are covered by the self-test only.
+- **Stricter than Claude's**: a push whose target the guard can't work out must name its branch; GitHub file-writing MCP
+  tools are refused. Claude's own guard still has these gaps (a push from `main` with a redirection gets through).
+- **ai-gateway**: agy may write code there but not its tests too: it is the model that writes them for others.
+- **Consequences**: the guard reads command text, so it stops ordinary commands, not disguised ones: a script, a git alias,
+  a repo's own push config, unusual git flags or the GitHub contents API can get past it. In public repos GitHub's ruleset
+  still refuses direct pushes to `main`; it doesn't stop a PR merge, and private repos have no ruleset.
+
+## Technologies and alternatives
+- Involved: agy 1.6.6 plugin hooks (`PreToolUse`), Python 3 stdlib.
+- Alternatives:
+  - No guard, a written rule only, as for Codex: GitHub's rules need no approval, so nothing would stop a merge.
